@@ -50,18 +50,31 @@ def render_chat_history() -> None:
 def main() -> None:
     """Run the Streamlit chat interface for the Engineering AI Copilot."""
     st.set_page_config(page_title="Engineering AI Copilot", layout="wide")
-    st.title("Engineering AI Copilot")
 
     render_sidebar()
     initialize_session_state()
 
     with st.form(key="chat_form", clear_on_submit=True):
         user_input = st.text_area(
-            "Enter your message:",
+            "",
             placeholder="Ask the engineering assistant a question...",
             height=120,
         )
-        submit_button = st.form_submit_button("Send")
+
+        # place buttons on the right: empty left column and buttons in right column
+        left, right = st.columns([4, 1])
+        with right:
+            btn_col1, btn_col2 = st.columns([1, 1])
+            submit_button = btn_col1.form_submit_button("Send")
+            clear_button = btn_col2.form_submit_button("Clear Chat")
+
+        if clear_button:
+            logger.info("Clearing chat history")
+            st.session_state.history = []
+            # call experimental_rerun if available
+            rerun = getattr(st, "experimental_rerun", None)
+            if callable(rerun):
+                rerun()
 
     if submit_button and user_input:
         logger.info("User message received")

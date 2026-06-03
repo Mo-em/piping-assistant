@@ -81,3 +81,27 @@ class Planner:
             "temperature": "What is the design temperature?",
             "material": "What material is being used?"
         }.get(param, f"Please provide {param}.")
+
+    def start_workflow(self, user_request: str, intent: str) -> dict:
+        """
+        Start an engineering workflow based on the detected intent.
+
+        This is a lightweight entry point used by the orchestrator to
+        begin workflow execution without performing calculations yet.
+        Returns a structured status object describing next steps.
+        """
+
+        # For now, only support pipe thickness workflow
+        if intent and intent.upper() == "PIPE_THICKNESS":
+            return {
+                "intent": "PIPE_THICKNESS",
+                "status": "WORKFLOW_STARTED",
+                "next_step": "COLLECT_REQUIRED_INPUTS",
+                "message": "Pipe thickness workflow initiated. Collect required inputs from the user."
+            }
+
+        return {
+            "intent": intent or "UNKNOWN",
+            "status": "UNSUPPORTED_WORKFLOW",
+            "next_step": None
+        }

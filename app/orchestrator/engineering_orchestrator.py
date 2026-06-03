@@ -1,123 +1,63 @@
-# engineering_orchestrator.py
-
 import logging
 
-from tools.router import route_query
-from tools.parameter_extractor import extract_parameters
-
+from app.tools.router import route_query
 from app.graph.planner import Planner
-from app.graph.graph_executor import run_engineering_steps
 from app.llm.openai_client import OpenAIClient
-from knowledge_loader import load_dependency_graph  # assumed loader
+from knowledge_loader import load_dependency_graph
 
 logger = logging.getLogger(__name__)
-openai_client = OpenAIClient()
-_orchestrator_memory = {}
 
+# Initialize clients and planner
+openai_client = None
+try:
+    openai_client = OpenAIClient()
+except Exception:
+    # OpenAI key may not be set in test contexts; keep client optional
+    openai_client = None
 
-# Load dependency graph once
 dependency_graph = load_dependency_graph()
 planner = Planner(dependency_graph)
 
 
-def handle_user_request(user_input):
-    """Route a user message through the EngineeringOrchestrator."""
-    logger.info("User message received")
+def handle_user_request(user_message: str):
+    """Main controller: routes message to engineering workflows or OpenAI.
 
-    result = run_engineering_agent(user_input, _orchestrator_memory, retrieved_chunks=None)
-    logger.info("Request sent to orchestrator")
+    Returns either a structured dict (for workflows) or an assistant string from OpenAI.
+    """
+    try:
+        logger.info("USER MESSAGE: %s", user_message)
 
-    task = result.get("task")
-    logger.info("Intent detected: %s", task)
+        routing = route_query(user_message)
+        task = routing.get("tasks", [None])[0]
+        intent = task.upper() if task else None
 
-    if result.get("report") or result.get("calculation") or result.get("validation"):
-        logger.info("Routing destination selected: Engineering workflow")
-        return result.get("report") or result.get("calculation") or result.get("validation")
+        logger.info("INTENT: %s", intent)
 
-    if result.get("question"):
-        logger.info("Routing destination selected: Engineering workflow follow-up question")
-        return result.get("question")
+        # Engineering route
+        if intent == "PIPE_THICKNESS":
+            logger.info("ROUTE: ENGINEERING")
+            return planner.start_workflow(user_message, intent)
 
-    logger.info("Routing destination selected: OpenAI fallback")
-    return openai_client.chat(
-        system_prompt="You are an engineering assistant for an Engineering AI Copilot.",
-        user_prompt=user_input,
-    )
+        # Fallback to OpenAI for general conversation
+        logger.info("ROUTE: OPENAI")
+        if openai_client is None:
+            return "OpenAI client not configured."
 
-
-def run_engineering_agent(user_input, memory, retrieved_chunks):
-
-    # -----------------------------------
-    # 1. ROUTING
-    # -----------------------------------
-    routing = route_query(user_input)
-    task = routing.get("tasks", [None])[0]
-
-    if task:
-        memory["task"] = task
-
-    task = memory.get("task")
-
-    # -----------------------------------
-    # 2. PARAMETER EXTRACTION
-    # -----------------------------------
-    new_params = extract_parameters(user_input)
-
-    if new_params:
-        memory.setdefault("parameters", {}).update(new_params)
-
-    parameters = memory.get("parameters", {})
-
-    # -----------------------------------
-    # 3. PLANNING (NEW CORE LOGIC)
-    # -----------------------------------
-
-    if task == "pipe_thickness":
-
-        plan = planner.plan(
-            goal="required_thickness",
-            available=parameters
+        return openai_client.chat(
+            system_prompt="You are an engineering assistant for an Engineering AI Copilot.",
+            user_prompt=user_message,
         )
+    except Exception:
+        logger.exception("Orchestrator encountered an error while handling request")
+        # Try OpenAI as a last-resort fallback if available
+        try:
+            if openai_client is not None:
+                return openai_client.chat(
+                    system_prompt="You are an engineering assistant for an Engineering AI Copilot.",
+                    user_prompt=user_message,
+                )
+        except Exception:
+            logger.exception("OpenAI fallback also failed")
 
-        memory["plan"] = plan
-
-        # -----------------------------------
-        # CASE 1: Missing inputs → ask user
-        # -----------------------------------
-        if not plan["ready"]:
-
-            return {
-                "task": task,
-                "question": plan["next_question"],
-                "missing": plan["missing"],
-                "memory": memory
-            }
-
-        # -----------------------------------
-        # CASE 2: Ready → execute workflow
-        # -----------------------------------
-        engine_output = run_engineering_steps(
-            state={
-                "parameters": parameters,
-                "task": task
-            }
-        )
-
-        memory["results"] = engine_output["state"]["results"]
-
-        return {
-            "task": task,
-            "validation": engine_output.get("validation"),
-            "calculation": engine_output.get("calculation"),
-            "report": engine_output.get("report"),
-            "memory": memory
-        }
-
-    # -----------------------------------
-    # DEFAULT RESPONSE
-    # -----------------------------------
-    return {
-        "task": task,
-        "question": None,
-        "memory": memory
-    }
+        # Return a friendly message for UI
+        return "Sorry, the orchestrator encountered an internal error."
