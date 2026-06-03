@@ -1,0 +1,174 @@
+﻿{
+  "standard": "ASME B31.3",
+  "section": "304.1.2",
+  "title": "Pressure Design of Straight Pipe",
+  "concept": "Pipe Thickness Design",
+  "required_inputs": [
+    {
+      "name": "Design Pressure",
+      "id": "pressure",
+      "description": "Internal design pressure that the pipe must contain during normal and upset conditions.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "name": "Design Temperature",
+      "id": "temperature",
+      "description": "Operating or design temperature used to determine allowable stress and coefficient Y.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "name": "Pipe Outside Diameter",
+      "id": "diameter",
+      "description": "Outside diameter of the straight pipe used in the pressure design equation.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "name": "Material Specification",
+      "id": "material",
+      "description": "Applicable pipe material specification needed for allowable stress and temperature-dependent coefficients.",
+      "reference": "ASME B31.3 304.1.2, Table A-1"
+    },
+    {
+      "name": "Corrosion Allowance",
+      "id": "corrosion_allowance",
+      "description": "Additional wall thickness added to compensate for expected corrosion over the design life.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "name": "Joint Efficiency",
+      "id": "joint_efficiency",
+      "description": "Effective joint efficiency factor E used to account for weld quality and nondestructive examination.",
+      "reference": "ASME B31.3 304.1.2"
+    }
+  ],
+  "derived_inputs": [
+    {
+      "name": "Allowable Stress",
+      "id": "allowable_stress",
+      "description": "Material allowable stress at the design temperature obtained from ASME B31.3 Table A-1 or equivalent code table.",
+      "reference": "ASME B31.3 Table A-1"
+    },
+    {
+      "name": "Temperature Coefficient Y",
+      "id": "coefficient_y",
+      "description": "Temperature-dependent coefficient used in the pressure design equation for straight pipe.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "name": "Pressure Design Thickness",
+      "id": "pressure_thickness",
+      "description": "Baseline thickness calculated from the pressure design formula before adding corrosion or fabrication allowances.",
+      "reference": "ASME B31.3 304.1.2"
+    }
+  ],
+  "formula_references": [
+    {
+      "description": "ASME B31.3 straight pipe pressure design equation using outside diameter, allowable stress, joint efficiency, and Y coefficient.",
+      "reference": "304.1.2"
+    },
+    {
+      "description": "Allowable stress values as a function of material specification and design temperature.",
+      "reference": "Table A-1"
+    }
+  ],
+  "validation_rules": [
+    {
+      "description": "Verify that the selected material allowable stress corresponds to the design temperature and material specification.",
+      "reference": "ASME B31.3 Table A-1"
+    },
+    {
+      "description": "Verify that the chosen joint efficiency E is consistent with weld type, fabrication method, and required nondestructive examination.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Verify that the calculated pressure design thickness yields a D/t ratio within allowable limits for the material and piping service.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Verify that corrosion allowance is appropriate for the expected service environment and inspection interval.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Verify that the design pressure is the controlling pressure condition for the piping segment being evaluated.",
+      "reference": "ASME B31.3 304.1.2"
+    }
+  ],
+  "assumptions": [
+    {
+      "description": "The pipe is straight and subjected primarily to internal pressure; external loads, bending, and local stresses are not included in the thickness equation.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Material properties are based on the applicable ASME B31.3 material table at the design temperature.",
+      "reference": "ASME B31.3 Table A-1"
+    },
+    {
+      "description": "The selected corrosion allowance covers the expected corrosion mechanism and inspection frequency for the design life.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "The value of Y is appropriate for the material and temperature range; if not, higher-level analysis or alternate coefficients must be used.",
+      "reference": "ASME B31.3 304.1.2"
+    }
+  ],
+  "limitations": [
+    {
+      "description": "Not applicable to elbows, reducers, tees, fittings, valves, branch connections, or any component governed by reinforcement or local stress rules.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Not applicable for external pressure, vacuum service, biaxial loading, or cases where instability and collapse control wall thickness.",
+      "reference": "ASME B31.3 304.1.3"
+    },
+    {
+      "description": "Not applicable when material is outside the scope of ASME B31.3 or when allowable stress data are unavailable for the design temperature.",
+      "reference": "ASME B31.3 Table A-1"
+    },
+    {
+      "description": "Not applicable when the required wall thickness is governed by fabrication, minimum weld thickness, corrosion resistant cladding, or other non-pressure design considerations.",
+      "reference": "ASME B31.3 304.1.2"
+    }
+  ],
+  "engineering_notes": [
+    {
+      "description": "The pressure design equation uses outside diameter D; if only nominal pipe size is available, convert to the actual outside diameter before calculation.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Joint efficiency E may be 1.0 for seamless pipe or fully radiographed butt welds, and lower for partial or unradiographed construction.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "The coefficient Y is temperature-dependent and is typically less than 1.0; use the code-prescribed value for the material, temperature, and applicable conditions.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "The final required thickness is the sum of pressure design thickness and corrosion allowance; additional tolerances or mill allowances may also be required by fabrication standards.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Maintain consistent units throughout the calculation and ensure pressure, diameter, and stress units are compatible in the selected unit system.",
+      "reference": "ASME B31.3 304.1.2"
+    }
+  ],
+  "workflow_requirements": [
+    {
+      "description": "Collect design pressure, design temperature, material, pipe outside diameter, corrosion allowance, and joint efficiency as the baseline inputs.",
+      "reference": "ASME B31.3 304.1.2"
+    },
+    {
+      "description": "Lookup allowable stress and coefficient Y from ASME B31.3 material tables for the design temperature.",
+      "reference": "ASME B31.3 Table A-1"
+    },
+    {
+      "description": "Compute the pressure design thickness for straight pipe and add corrosion allowance to determine required wall thickness.",
+      "reference": "ASME B31.3 304.1.2"
+    }
+  ],
+  "references": [
+    "ASME B31.3 304.1.2 Pressure Design of Straight Pipe",
+    "ASME B31.3 Table A-1 Allowable Stress Values",
+    "ASME B31.3 304.1.3 Design Limits and D/t Ratios",
+    "ASME B31.3 303 Design Conditions and Basis for Design"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "concepts": [
+
+    {
+      "id": "pressure",
+      "name": "Design Pressure",
+      "category": "input",
+      "unit_type": "pressure",
+      "description": "Internal or external pressure used for engineering calculations."
+    },
+
+    {
+      "id": "temperature",
+      "name": "Design Temperature",
+      "category": "input",
+      "unit_type": "temperature",
+      "description": "Operating or design temperature used for material property selection."
+    },
+
+    {
+      "id": "diameter",
+      "name": "Pipe Diameter",
+      "category": "input",
+      "unit_type": "length",
+      "description": "Outside diameter or nominal diameter of piping component."
+    },
+
+    {
+      "id": "material",
+      "name": "Material",
+      "category": "input",
+      "unit_type": null,
+      "description": "Material specification used for property lookup."
+    },
+
+    {
+      "id": "corrosion_allowance",
+      "name": "Corrosion Allowance",
+      "category": "input",
+      "unit_type": "length",
+      "description": "Additional thickness added to account for corrosion."
+    },
+
+    {
+      "id": "allowable_stress",
+      "name": "Allowable Stress",
+      "category": "material_property",
+      "unit_type": "stress",
+      "description": "Maximum permitted stress value obtained from applicable design code."
+    },
+
+    {
+      "id": "yield_strength",
+      "name": "Yield Strength",
+      "category": "material_property",
+      "unit_type": "stress",
+      "description": "Material yield strength."
+    },
+
+    {
+      "id": "tensile_strength",
+      "name": "Ultimate Tensile Strength",
+      "category": "material_property",
+      "unit_type": "stress",
+      "description": "Ultimate tensile strength of material."
+    },
+
+    {
+      "id": "joint_efficiency",
+      "name": "Joint Efficiency",
+      "category": "design_factor",
+      "unit_type": null,
+      "description": "Joint efficiency factor used in pressure design equations."
+    },
+
+    {
+      "id": "weld_strength_reduction_factor",
+      "name": "Weld Strength Reduction Factor",
+      "category": "design_factor",
+      "unit_type": null,
+      "description": "Weld strength reduction factor per design code."
+    },
+
+    {
+      "id": "coefficient_y",
+      "name": "Coefficient Y",
+      "category": "design_factor",
+      "unit_type": null,
+      "description": "Coefficient used in ASME pressure design equations."
+    },
+
+    {
+      "id": "required_thickness",
+      "name": "Required Thickness",
+      "category": "calculation_result",
+      "unit_type": "length",
+      "description": "Calculated minimum required wall thickness."
+    },
+
+    {
+      "id": "pressure_thickness",
+      "name": "Pressure Design Thickness",
+      "category": "calculation_result",
+      "unit_type": "length",
+      "description": "Thickness required from pressure design equation before allowances."
+    },
+
+    {
+      "id": "branch_reinforcement_area",
+      "name": "Branch Reinforcement Area",
+      "category": "calculation_result",
+      "unit_type": "area",
+      "description": "Required reinforcement area for branch connections."
+    },
+
+    {
+      "id": "flange_rating",
+      "name": "Flange Rating",
+      "category": "calculation_result",
+      "unit_type": "pressure",
+      "description": "Pressure-temperature rating of flange."
+    },
+
+    {
+      "id": "stress_ratio",
+      "name": "Stress Ratio",
+      "category": "validation_result",
+      "unit_type": null,
+      "description": "Ratio of calculated stress to allowable stress."
+    },
+
+    {
+      "id": "code_compliance",
+      "name": "Code Compliance",
+      "category": "validation_result",
+      "unit_type": null,
+      "description": "Pass/fail determination against code requirements."
+    }
+
+  ]
+}

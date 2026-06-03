@@ -1,0 +1,67 @@
+{
+  "nodes": [
+
+    {
+      "id": "material",
+      "requires": []
+    },
+
+    {
+      "id": "design_temperature",
+      "requires": []
+    },
+
+    {
+      "id": "design_pressure",
+      "requires": []
+    },
+
+    {
+      "id": "outside_diameter",
+      "requires": []
+    },
+
+    {
+      "id": "allowable_stress",
+      "requires": [
+        "material",
+        "design_temperature"
+      ]
+    },
+
+    {
+      "id": "quality_factor",
+      "requires": [
+        "material"
+      ]
+    },
+
+    {
+      "id": "weld_joint_factor",
+      "requires": [
+        "material"
+      ]
+    },
+
+    {
+      "id": "Y_factor",
+      "requires": [
+        "material",
+        "design_temperature"
+      ]
+    },
+
+    {
+      "id": "pipe_thickness",
+      "requires": [
+        "design_pressure",
+        "outside_diameter",
+        "allowable_stress",
+        "quality_factor",
+        "weld_joint_factor",
+        "Y_factor"
+      ]
+    }
+
+  ]
+}

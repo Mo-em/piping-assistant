@@ -1,0 +1,38 @@
+{
+  "workflows": [
+
+    {
+      "id": "pipe_thickness",
+
+      "steps": [
+
+        {
+          "id": "collect_inputs",
+          "type": "input"
+        },
+
+        {
+          "id": "lookup_allowable_stress",
+          "type": "lookup"
+        },
+
+        {
+          "id": "calculate_thickness",
+          "type": "calculation"
+        },
+
+        {
+          "id": "validate_results",
+          "type": "validation"
+        },
+
+        {
+          "id": "generate_report",
+          "type": "report"
+        }
+
+      ]
+    }
+
+  ]
+}
