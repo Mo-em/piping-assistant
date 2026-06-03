@@ -9,7 +9,7 @@ project_root = Path(__file__).resolve().parents[2]
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
-from app.orchestrator.engineering_orchestrator import handle_user_request
+from app.orchestrator.engineering_orchestrator import handle_user_request, get_workflow_status
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +26,24 @@ def render_sidebar() -> None:
     st.sidebar.markdown("- **Status:** Online")
     st.sidebar.markdown("- **Model:** gpt-4.1-mini")
     st.sidebar.markdown("- **API:** OpenAI")
+
+    workflow = get_workflow_status()
+    if workflow.get("task"):
+        st.sidebar.markdown("---")
+        st.sidebar.header("ACTIVE TASK")
+        st.sidebar.markdown(f"**{workflow['task'].replace('_', ' ').title()}**")
+        st.sidebar.markdown(f"**Status:** {workflow['status']}")
+
+        if workflow.get("completed_inputs"):
+            st.sidebar.markdown("**Completed:**")
+            for item in workflow["completed_inputs"]:
+                st.sidebar.markdown(f"- ✓ {item.replace('_', ' ').title()}")
+
+        if workflow.get("missing_inputs"):
+            st.sidebar.markdown("**Missing:**")
+            for item in workflow["missing_inputs"]:
+                st.sidebar.markdown(f"- ○ {item.replace('_', ' ').title()}")
+
     st.sidebar.markdown("---")
     st.sidebar.header("Future Integrations")
     st.sidebar.markdown("- Planner")
